@@ -1,0 +1,175 @@
+:root {
+  --bg: #020d30;
+  --fg: #00aaff;
+  --accent: #ff3c3c;
+  --stage-2: #4200ff;
+  --stage-3: #ff0045;
+  --stage-4: #9100ff;
+  --stage-1-accent: #ff0066;
+  --stage-1-bg: #0a0a2f;
+}
+* { margin:0; padding:0; box-sizing:border-box }
+html, body { width:100%; height:100%; overflow:hidden; font-family:sans-serif }
+body {
+  background: var(--bg);
+  color: var(--fg);
+  transition:background 1s ease, filter 1s ease;
+  position:relative;
+  text-align:center;
+}
+canvas {
+  position:absolute; top:0; left:0; z-index:1;
+  width:100%; height:100%;
+  pointer-events:none;
+  opacity:0.08;
+}
+#main {
+  width:90%; max-width:600px; margin:8% auto;
+  position:relative; z-index:10;
+  background: linear-gradient(145deg, rgba(0,8,16,0.9), rgba(2,13,30,0.98));
+  border: 1px solid rgba(0,170,255,0.1);
+  box-shadow: 0 0 40px rgba(0,170,255,0.2), inset 0 0 80px rgba(0,170,255,0.05);
+  border-radius:20px;
+  transition:all 1s ease;
+  padding:2.5rem;
+}
+h1 {
+  font-family: 'Roboto', system-ui, sans-serif;
+  font-weight: 300;
+  color: var(--fg);
+  text-shadow: 0 0 25px var(--fg);
+  font-size: 2.8rem;
+  letter-spacing: 2px;
+  margin-bottom:0.3rem;
+}
+#subtitle {
+  font-family: 'IBM Plex Mono', monospace;
+  font-weight: 400;
+  color: rgba(0,170,255,0.8);
+  font-size: 1.2rem;
+  margin-bottom: 1.5rem;
+}
+#content {
+  margin:2rem 0; min-height:120px;
+  transition:opacity 0.5s;
+  color: rgba(0,170,255,0.8);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 1.1rem;
+}
+#footer {
+  font-size:0.8rem; margin-top:2rem;
+  color:#777;
+  font-family: monospace;
+}
+#progress {
+  width:0; height:4px;
+  background:linear-gradient(90deg, var(--accent), var(--fg));
+  position:fixed; top:0; left:0; z-index:100;
+  transition:width 0.5s ease;
+}
+#mindgame {
+  margin:2rem 0; padding:1.5rem;
+  background:rgba(0,0,0,0.6); border:1px solid var(--accent);
+  border-radius:14px; font-size:1.3rem;
+  animation: pulse-text 1.5s infinite alternate;
+  color: #fff;
+}
+@keyframes pulse-text {
+  from { color:#fff; text-shadow:0 0 8px var(--fg); }
+  to { color:var(--accent); text-shadow:0 0 14px var(--accent); }
+}
+#captcha {
+  background:rgba(0,0,0,0.9); border:2px solid var(--accent);
+  border-radius:16px; padding:2rem; margin-top:2rem;
+  color: #fff;
+  box-shadow: 0 0 25px rgba(0,170,255,0.2);
+}
+#fake-load {
+  background:#0a0c15; height:12px; border-radius:6px;
+  margin:2rem auto; width:0; max-width:450px;
+  transition:width 1s;
+  box-shadow:0 0 12px var(--fg);
+}
+#fake-load-bar {
+  height:100%; border-radius:6px; background:var(--fg); transition:width 1s;
+}
+#popup {
+  position:fixed; top:50%; left:50%; transform:translate(-50%,-50%);
+  background:#fff; padding:2rem; border:3px outset #999; z-index:1000;
+  color:#000; border-radius:14px; max-width:360px;
+  text-align:center;
+  box-shadow:0 0 40px rgba(0,0,0,0.7);
+}
+.popup-buttons {
+  display:flex; gap:1rem; justify-content:center; margin:2rem 0 0;
+}
+#popup button {
+  padding:0.8rem 1.5rem; cursor:pointer; background:#f5f5f5;
+  border:1px solid #ccc; border-radius:6px; font-weight:bold;
+}
+#tooltip {
+  position:fixed; bottom:20%; left:50%; transform:translateX(-50%);
+  background:rgba(0,0,0,0.85); color:#fff; padding:0.8rem 1.5rem;
+  border-radius:8px; font-family:'IBM Plex Mono', monospace; font-size:1.1rem;
+  z-index:1000; pointer-events:none; opacity:0; transition:opacity 0.3s;
+  box-shadow:0 0 15px rgba(0,170,255,0.3);
+}
+#captcha-btn, #captcha-robot {
+  background:rgba(10,12,21,0.8); color:var(--fg); border:2px solid var(--fg);
+  padding:1rem 2rem; margin:1rem; border-radius:8px;
+  cursor:pointer; font-weight:bold; transition:all 0.3s ease;
+  font-family:'IBM Plex Mono', monospace;
+}
+#captcha-btn:hover, #captcha-robot:hover {
+  background:rgba(0,170,255,0.2); color:#fff;
+  transform:scale(1.05);
+}
+.ui-block {
+  background:#0a0c15; width:100%; height:14px; border-radius:7px;
+  margin:2rem 0; box-shadow:0 0 18px var(--fg),0 0 8px var(--fg);
+}
+.ui-box {
+  background:#0a0c15; border-radius:14px; margin:0.2rem;
+  height:90px; box-shadow:0 0 22px var(--fg),0 0 8px var(--fg);
+}
+.ui-row { display:flex; justify-content:space-between; margin:2rem 0; }
+.year {
+  position:absolute; top:24px; right:24px; font-size:1.2rem;
+  padding:0.6rem 1.2rem; background:rgba(0,0,0,0.6); color:var(--fg);
+  border:1px solid var(--fg); border-radius:10px; z-index:100;
+  font-family:'IBM Plex Mono', monospace;
+  box-shadow:0 0 12px rgba(0,170,255,0.2);
+  font-weight:bold;
+}
+.rewind { animation: rewind 0.6s ease-out; }
+@keyframes rewind {
+  from { transform: scale(1.2) rotate(-10deg); opacity:0.5; }
+  to { transform: scale(1) rotate(0); opacity:1; }
+}
+.ui-button {
+  background:#0a0c15; width:70px; height:70px; border-radius:14px;
+  box-shadow:0 0 18px var(--fg); margin:1.5rem 0.7rem; transition:all 0.3s;
+}
+.ui-button:hover { transform:scale(1.05); box-shadow:0 0 25px var(--fg); }
+.ui-loader { width:100%; height:3px; background:#111; border-radius:2px; margin:2rem 0; }
+.ui-loader-progress { height:100%; border-radius:2px; background:#0af; transition:width 1s; }
+body[data-stage="0"] { background:#080a1f; }
+body[data-stage="1"] {
+  background:var(--stage-1-bg); --fg: #00aaff; --accent: var(--stage-1-accent);
+  filter: saturate(1.4) contrast(1.2);
+}
+body[data-stage="2"] {
+  background:#f0f0f0; color:#222; --accent:#f33;
+  border-radius:0; filter:none; font-family:system-ui, sans-serif;
+}
+body[data-stage="3"] { background:var(--stage-3); color:#fff; filter:hue-rotate(40deg); }
+body[data-stage="4"] { background:var(--stage-4); color:#fff; filter:hue-rotate(60deg); }
+body[data-stage="5"] { background:#1a1a3f; color:#000; filter:hue-rotate(90deg); }
+body[data-stage="6"] { background:#000; color:#fff; filter:blur(2px); }
+body[data-stage="7"] { background:#300; color:#fff; filter:grayscale(100%); }
+body[data-stage="8"] { background:#100; color:#c00; }
+body[data-stage="9"] { background:rgba(0,0,0,0.1); color:#0f0; filter:none; }
+body[data-stage="10"] { background:#000; color:#f00; filter:none; animation:matrix 1s steps(60) infinite; }
+@keyframes matrix { from { background-position:0 0 } to { background-position:0 100% } }
+.hidden { display: none !important; opacity:0; }
+.msg { background:#fff; color:#333; border-radius:8px; padding:1rem; margin:1rem 0; }
